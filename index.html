@@ -1,21 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neon App Hub</title>
+    <title>HabitGlow - Daily Habit Tracker</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* --- GLOBAL STYLES --- */
         :root {
-            --primary-glow: #00ffff;
-            --secondary-glow: #ff00ff;
-            --tertiary-glow: #9f00ff;
-            --bg-dark: #0e0e0e;
-            --text-light: #f0f0f0;
-            --star-color: #ffd700;
+            --bg: #070814;
+            --panel: rgba(18, 22, 42, 0.76);
+            --panel-strong: rgba(26, 31, 58, 0.92);
+            --text: #f7fbff;
+            --muted: #aab6d3;
+            --cyan: #35f6ff;
+            --pink: #ff4fd8;
+            --purple: #9d6cff;
+            --green: #54f7a2;
+            --yellow: #ffd166;
+            --danger: #ff6b6b;
+            --ring: rgba(53, 246, 255, 0.42);
+            --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
         }
 
         * {
@@ -25,714 +31,886 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at top left, rgba(159, 0, 255, 0.2), transparent 30%), radial-gradient(circle at bottom right, rgba(0, 255, 255, 0.2), transparent 30%);
-            background-attachment: fixed;
-            color: var(--text-light);
             min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 10% 10%, rgba(255, 79, 216, 0.23), transparent 34rem),
+                radial-gradient(circle at 90% 0%, rgba(53, 246, 255, 0.20), transparent 32rem),
+                radial-gradient(circle at 50% 100%, rgba(157, 108, 255, 0.18), transparent 36rem),
+                var(--bg);
+            overflow-x: hidden;
         }
 
-        h1, h2 {
-            background: linear-gradient(90deg, var(--secondary-glow), var(--tertiary-glow), var(--primary-glow));
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: linear-gradient(to bottom, black, transparent 82%);
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            border: 0;
+        }
+
+        .app-shell {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 32px 0 48px;
+            position: relative;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+            gap: 24px;
+            align-items: stretch;
+            margin-bottom: 24px;
+        }
+
+        .glass {
+            background: var(--panel);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .hero-card {
+            padding: clamp(26px, 5vw, 54px);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            right: -70px;
+            top: -90px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(53, 246, 255, 0.38), transparent 65%);
+            filter: blur(2px);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            color: var(--cyan);
+            letter-spacing: 0.12em;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 20px var(--green);
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 6vw, 5.7rem);
+            line-height: 0.95;
+            letter-spacing: -0.06em;
+            max-width: 760px;
+            margin-bottom: 18px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--pink), var(--purple), var(--cyan));
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .glass-box {
-            background: rgba(20, 20, 30, 0.5);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 2rem;
+        .hero-copy {
+            max-width: 670px;
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .btn {
-            border-radius: 50px;
-            padding: 10px 25px;
-            font-weight: 700;
+            min-height: 48px;
+            padding: 12px 20px;
+            border-radius: 999px;
+            color: var(--text);
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            border: none;
+            font-weight: 800;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         }
 
         .btn:hover {
-            transform: scale(1.05);
+            transform: translateY(-2px);
         }
 
-        .btn-solid {
-            background: linear-gradient(90deg, var(--secondary-glow), var(--tertiary-glow));
-            color: white;
-            width: 100%;
-            box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
-        }
-        
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary-glow);
-            color: var(--primary-glow);
-            box-shadow: 0 0 8px var(--primary-glow), 0 0 10px var(--primary-glow) inset;
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink), var(--purple) 52%, var(--cyan));
+            box-shadow: 0 14px 34px rgba(157, 108, 255, 0.35);
         }
 
-        input, textarea, select {
-            background: rgba(0,0,0,0.4);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 15px;
-            color: white;
-            padding: 12px;
-            width: 100%;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        .btn-ghost {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.16);
         }
 
-        input:focus, textarea:focus, select:focus {
-            outline: none;
-            box-shadow: 0 0 10px var(--primary-glow), 0 0 5px var(--primary-glow) inset;
-            border-color: var(--primary-glow);
+        .btn-danger {
+            background: rgba(255, 107, 107, 0.12);
+            border: 1px solid rgba(255, 107, 107, 0.36);
+            color: #ffd6d6;
+        }
+
+        .today-card {
+            padding: 28px;
+            display: grid;
+            align-content: space-between;
+            gap: 24px;
+        }
+
+        .date-label {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .score-ring {
+            --score: 0deg;
+            width: min(260px, 100%);
+            aspect-ratio: 1;
+            margin: 0 auto;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at center, var(--panel-strong) 0 57%, transparent 58%),
+                conic-gradient(var(--green) var(--score), rgba(255,255,255,0.09) 0deg);
+            box-shadow: inset 0 0 34px rgba(84, 247, 162, 0.12), 0 0 42px rgba(84, 247, 162, 0.10);
+        }
+
+        .score-ring strong {
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+
+        .score-ring span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            padding: 20px;
+        }
+
+        .stat-card span {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            line-height: 1.15;
+            margin-top: 8px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: minmax(300px, 390px) 1fr;
+            gap: 24px;
+        }
+
+        .panel {
+            padding: 24px;
+        }
+
+        .panel h2 {
+            font-size: 1.35rem;
+            margin-bottom: 18px;
         }
 
         label {
             display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 400;
-            color: rgba(255,255,255,0.7);
+            color: var(--muted);
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+            font-weight: 700;
         }
 
-        .hidden { display: none !important; }
-
-        /* --- HEADER & NAVIGATION --- */
-        .header {
-            padding: 1rem 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(14, 14, 14, 0.7);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        input, select, textarea {
+            width: 100%;
+            color: var(--text);
+            background: rgba(1, 4, 18, 0.58);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 18px;
+            padding: 13px 14px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: box-shadow 0.18s ease, border-color 0.18s ease;
         }
 
-        .menu-icon {
-            font-size: 2rem;
+        textarea {
+            resize: vertical;
+            min-height: 88px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 4px var(--ring);
+        }
+
+        .color-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .color-choice {
+            position: relative;
+        }
+
+        .color-choice input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
             cursor: pointer;
         }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-right: auto;
-        }
-
-        #search-bar {
-            max-width: 300px;
-            margin-bottom: 0;
-        }
-        
-        .filter-buttons .btn {
-            padding: 8px 20px;
-        }
-        .filter-buttons .btn.active {
-            background: var(--primary-glow);
-            color: var(--bg-dark);
-            box-shadow: 0 0 15px var(--primary-glow);
-        }
-
-        /* --- SIDE MENU --- */
-        #side-menu {
-            position: fixed;
-            top: 0;
-            left: -300px;
-            width: 300px;
-            height: 100%;
-            z-index: 200;
-            background: rgba(10, 10, 15, 0.8);
-            backdrop-filter: blur(15px);
-            border-right: 1px solid rgba(255, 255, 255, 0.2);
-            transition: left 0.3s ease-in-out;
-            padding: 2rem;
-        }
-
-        #side-menu.open {
-            left: 0;
-        }
-
-        #side-menu .logo { margin-bottom: 2rem; }
-        #side-menu nav a {
+        .color-chip {
             display: block;
-            color: var(--text-light);
-            text-decoration: none;
-            padding: 1rem;
-            font-size: 1.2rem;
-            border-radius: 15px;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-        #side-menu nav a:hover {
-            background: var(--primary-glow);
-            color: var(--bg-dark);
+            min-height: 38px;
+            border-radius: 16px;
+            border: 2px solid rgba(255,255,255,0.13);
         }
 
-        /* --- PAGE VIEWS --- */
-        .page-view {
-            padding: 2rem;
+        .color-choice input:checked + .color-chip {
+            border-color: white;
+            box-shadow: 0 0 0 4px rgba(255,255,255,0.14);
         }
-        
-        .centered-form-container {
+
+        .toolbar {
             display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 80vh;
-        }
-        
-        .centered-form {
-            width: 100%;
-            max-width: 600px;
-        }
-
-        /* --- APP GRID --- */
-        #app-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .app-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        .app-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
-        }
-
-        .card-logo {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
-            background-color: #000;
-        }
-
-        .card-body {
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        
-        .card-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-        
-        .card-type {
-            font-size: 0.8rem;
-            background: rgba(0, 255, 255, 0.2);
-            color: var(--primary-glow);
-            padding: 3px 10px;
-            border-radius: 10px;
-            align-self: flex-start;
-            margin-bottom: auto;
-        }
-
-        .card-footer {
-            margin-top: 1rem;
-            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
             justify-content: space-between;
             align-items: center;
-        }
-        
-        .stars {
-            cursor: pointer;
-        }
-        .stars.rated {
-            cursor: not-allowed;
-            opacity: 0.6;
-        }
-        .stars .star {
-            font-size: 1.5rem;
-            color: #555;
-            transition: color 0.2s ease;
-        }
-        .stars:not(.rated):hover .star {
-            color: var(--star-color);
-        }
-        .stars .star:hover ~ .star {
-            color: #555;
+            margin-bottom: 18px;
         }
 
-        /* --- PLAY MODAL --- */
-        #play-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            z-index: 1000;
-        }
-
-        #play-modal iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        #close-modal-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 2.5rem;
-            color: white;
-            background: rgba(0,0,0,0.5);
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
+        .filter-group {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            line-height: 1;
-            z-index: 1001;
-            transition: transform 0.2s ease;
-        }
-        
-        #close-modal-btn:hover {
-            transform: scale(1.1) rotate(90deg);
-        }
-        
-        /* --- NOTIFICATION TOAST --- */
-        #notification-toast {
-            position: fixed;
-            bottom: -100px;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 1rem 2rem;
-            z-index: 2000;
-            transition: bottom 0.5s ease-in-out;
-            text-align: center;
-        }
-        
-        #notification-toast.show {
-            bottom: 20px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
+        .filter-btn {
+            color: var(--muted);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 999px;
+            padding: 9px 13px;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .filter-btn.active {
+            color: #031018;
+            background: var(--cyan);
+            box-shadow: 0 0 24px rgba(53, 246, 255, 0.32);
+        }
+
+        .habit-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .habit-card {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 16px;
+            align-items: center;
+            padding: 18px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.065);
+            border: 1px solid rgba(255,255,255,0.11);
+        }
+
+        .habit-card.done {
+            border-color: rgba(84, 247, 162, 0.48);
+            background: linear-gradient(135deg, rgba(84, 247, 162, 0.13), rgba(255,255,255,0.06));
+        }
+
+        .check-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            color: var(--text);
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.14);
+            cursor: pointer;
+            font-size: 1.3rem;
+            box-shadow: inset 0 0 18px rgba(255,255,255,0.04);
+        }
+
+        .done .check-btn {
+            color: #03130d;
+            background: var(--green);
+            box-shadow: 0 0 22px rgba(84, 247, 162, 0.35);
+        }
+
+        .habit-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .habit-meta {
+            color: var(--muted);
+            font-size: 0.86rem;
+            line-height: 1.6;
+        }
+
+        .mini-week {
+            display: flex;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .day-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.66);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .day-dot.complete {
+            color: #05120e;
+            background: var(--green);
+            border-color: transparent;
+        }
+
+        .habit-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: end;
+        }
+
+        .streak-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #160d00;
+            background: var(--yellow);
+            border-radius: 999px;
+            padding: 7px 10px;
+            font-size: 0.82rem;
+            font-weight: 900;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 14px;
+            color: var(--muted);
+            background: rgba(255,255,255,0.06);
+            cursor: pointer;
+        }
+
+        .icon-btn:hover {
+            color: white;
+            background: rgba(255,255,255,0.13);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 46px 22px;
+            color: var(--muted);
+            border: 1px dashed rgba(255,255,255,0.18);
+            border-radius: 26px;
+            background: rgba(255,255,255,0.04);
+        }
+
+        .empty-state strong {
+            display: block;
+            color: var(--text);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 10;
+            max-width: 340px;
+            transform: translateY(140%);
+            transition: transform 0.24s ease;
+            padding: 16px 18px;
+            border-radius: 20px;
+            background: rgba(12, 16, 32, 0.95);
+            border: 1px solid rgba(84, 247, 162, 0.42);
+            box-shadow: var(--shadow);
+            color: var(--text);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .hero,
+            .main-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .today-card {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .app-shell {
+                width: min(100% - 20px, 1180px);
+                padding-top: 16px;
+            }
+
+            .hero-card,
+            .today-card,
+            .panel,
+            .stat-card {
+                border-radius: 22px;
+                padding: 18px;
+            }
+
+            .hero-actions .btn,
+            .toolbar .btn,
+            .filter-btn {
+                width: 100%;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .habit-card {
+                grid-template-columns: 1fr;
+            }
+
+            .habit-actions {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
     </style>
 </head>
 <body>
-
-    <header class="header">
-        <span class="menu-icon" id="menu-icon">&#9776;</span>
-        <h1 class="logo">Neon App Hub</h1>
-        <div class="filter-buttons">
-            <button class="btn btn-outline active" data-filter="All">All</button>
-            <button class="btn btn-outline" data-filter="Game">Games</button>
-            <button class="btn btn-outline" data-filter="App">Apps</button>
-        </div>
-        <input type="text" id="search-bar" placeholder="Search by title...">
-    </header>
-    
-    <aside id="side-menu">
-        <h1 class="logo">Menu</h1>
-        <nav>
-            <a href="#main" class="nav-link" data-view="main-view">Home</a>
-            <a href="#profile" class="nav-link" data-view="profile-view">User Profile</a>
-            <a href="#upload" class="nav-link" data-view="upload-view">Upload App/Game</a>
-        </nav>
-    </aside>
-
-    <main id="app-container">
-        <!-- Main App Grid View -->
-        <section id="main-view" class="page-view">
-            <div id="app-grid">
-                <!-- App cards will be injected here by JavaScript -->
-            </div>
-        </section>
-
-        <!-- User Profile View -->
-        <section id="profile-view" class="page-view hidden">
-            <div class="centered-form-container">
-                <div class="glass-box centered-form">
-                    <h2>User Profile</h2>
-                    <form id="profile-form">
-                        <label for="profile-name">Your Name</label>
-                        <input type="text" id="profile-name" required>
-                        <label for="profile-email">Your Email</label>
-                        <input type="email" id="profile-email" required>
-                        <button type="submit" class="btn btn-solid">Save Profile</button>
-                    </form>
+    <main class="app-shell">
+        <section class="hero">
+            <div class="hero-card glass">
+                <p class="eyebrow"><span class="pulse-dot"></span> HabitGlow tracker</p>
+                <h1>Roz ke habits ko <span class="gradient-text">glow up</span> karo.</h1>
+                <p class="hero-copy">
+                    Apne daily goals add karo, aaj complete mark karo, streak dekho aur weekly progress se momentum banaye rakho. Sab data browser ke local storage mein safe rahega.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="focus-add">+ Naya habit add karo</button>
+                    <button class="btn btn-ghost" id="complete-all">Aaj sab complete</button>
                 </div>
             </div>
+
+            <aside class="today-card glass" aria-label="Today progress">
+                <div>
+                    <p class="date-label" id="today-label">Aaj</p>
+                    <h2>Today's progress</h2>
+                </div>
+                <div class="score-ring" id="score-ring">
+                    <div>
+                        <strong id="score-percent">0%</strong>
+                        <span id="score-detail">0 of 0 done</span>
+                    </div>
+                </div>
+            </aside>
         </section>
 
-        <!-- Upload Form View -->
-        <section id="upload-view" class="page-view hidden">
-            <div class="centered-form-container">
-                <div class="glass-box centered-form">
-                    <h2>Upload App/Game</h2>
-                    <form id="upload-form">
-                        <label for="upload-html">HTML Code</label>
-                        <textarea id="upload-html" rows="10" required placeholder="Paste your full HTML document here..."></textarea>
-                        
-                        <label for="upload-title">Title</label>
-                        <input type="text" id="upload-title" required>
-                        
-                        <label for="upload-logo">Logo URL</label>
-                        <input type="url" id="upload-logo" required placeholder="https://example.com/image.png">
-                        
-                        <label for="upload-type">Type</label>
-                        <select id="upload-type" required>
-                            <option value="Game">Game</option>
-                            <option value="App">App</option>
-                        </select>
-                        
-                        <button type="submit" class="btn btn-solid">Submit for Review</button>
-                    </form>
+        <section class="stats-grid" aria-label="Habit summary">
+            <article class="stat-card glass">
+                <span>Total habits</span>
+                <strong id="total-habits">0</strong>
+            </article>
+            <article class="stat-card glass">
+                <span>Aaj complete</span>
+                <strong id="done-today">0</strong>
+            </article>
+            <article class="stat-card glass">
+                <span>Best streak</span>
+                <strong id="best-streak">0</strong>
+            </article>
+            <article class="stat-card glass">
+                <span>7-day wins</span>
+                <strong id="week-wins">0</strong>
+            </article>
+        </section>
+
+        <section class="main-grid">
+            <form class="panel glass" id="habit-form">
+                <h2>Add a new habit</h2>
+                <label for="habit-name">Habit name</label>
+                <input id="habit-name" maxlength="42" placeholder="Jaise: 30 min walk" required>
+
+                <label for="habit-category">Category</label>
+                <select id="habit-category">
+                    <option value="Health">Health</option>
+                    <option value="Learning">Learning</option>
+                    <option value="Mindset">Mindset</option>
+                    <option value="Productivity">Productivity</option>
+                    <option value="Custom">Custom</option>
+                </select>
+
+                <label for="habit-note">Short note</label>
+                <textarea id="habit-note" maxlength="120" placeholder="Reminder ya motivation likho..."></textarea>
+
+                <label>Glow color</label>
+                <div class="color-row" id="color-row">
+                    <label class="color-choice"><input type="radio" name="habit-color" value="#35f6ff" checked><span class="color-chip" style="background:#35f6ff"></span></label>
+                    <label class="color-choice"><input type="radio" name="habit-color" value="#ff4fd8"><span class="color-chip" style="background:#ff4fd8"></span></label>
+                    <label class="color-choice"><input type="radio" name="habit-color" value="#9d6cff"><span class="color-chip" style="background:#9d6cff"></span></label>
+                    <label class="color-choice"><input type="radio" name="habit-color" value="#54f7a2"><span class="color-chip" style="background:#54f7a2"></span></label>
+                    <label class="color-choice"><input type="radio" name="habit-color" value="#ffd166"><span class="color-chip" style="background:#ffd166"></span></label>
                 </div>
-            </div>
+
+                <button class="btn btn-primary" type="submit">Habit save karo</button>
+            </form>
+
+            <section class="panel glass">
+                <div class="toolbar">
+                    <div>
+                        <h2>My habits</h2>
+                    </div>
+                    <div class="filter-group" aria-label="Habit filters">
+                        <button class="filter-btn active" type="button" data-filter="all">All</button>
+                        <button class="filter-btn" type="button" data-filter="pending">Pending</button>
+                        <button class="filter-btn" type="button" data-filter="done">Done</button>
+                    </div>
+                    <button class="btn btn-danger" id="clear-done" type="button">Clear today's marks</button>
+                </div>
+                <div class="habit-list" id="habit-list"></div>
+            </section>
         </section>
     </main>
 
-    <!-- Play Modal -->
-    <div id="play-modal" class="hidden">
-        <span id="close-modal-btn">&times;</span>
-        <iframe id="play-iframe" srcdoc=""></iframe>
-    </div>
-
-    <!-- Notification Toast -->
-    <div id="notification-toast" class="glass-box">
-        <h3 id="notification-title"></h3>
-        <p id="notification-message"></p>
-    </div>
-
-    <!-- Firebase SDKs -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
-        // --- IMPORTANT: PASTE YOUR FIREBASE CONFIGURATION HERE ---
-        const firebaseConfig = {
-  apiKey: "AIzaSyDbC3AL22q1q5PnYAK4J4Gy7-R2vVps4Mg",
-  authDomain: "aap-store-c67ec.firebaseapp.com",
-  databaseURL: "https://aap-store-c67ec-default-rtdb.firebaseio.com",
-  projectId: "aap-store-c67ec",
-  storageBucket: "aap-store-c67ec.firebasestorage.app",
-  messagingSenderId: "321028387131",
-  appId: "1:321028387131:web:79d82a029c2b5e0858c71e"
-};
-        // --- END OF FIREBASE CONFIGURATION ---
+        const STORAGE_KEY = 'habitglow-habits-v1';
+        const habitForm = document.getElementById('habit-form');
+        const habitList = document.getElementById('habit-list');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const toast = document.getElementById('toast');
+        const todayLabel = document.getElementById('today-label');
+        const scoreRing = document.getElementById('score-ring');
+        const scorePercent = document.getElementById('score-percent');
+        const scoreDetail = document.getElementById('score-detail');
+        const totalHabits = document.getElementById('total-habits');
+        const doneToday = document.getElementById('done-today');
+        const bestStreak = document.getElementById('best-streak');
+        const weekWins = document.getElementById('week-wins');
+        let currentFilter = 'all';
 
-        // Initialize Firebase
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
+        const demoHabits = [
+            {
+                id: createId(),
+                name: 'Paani 8 glass',
+                category: 'Health',
+                note: 'Hydration se energy better rahegi.',
+                color: '#35f6ff',
+                completions: [dateOffset(-2), dateOffset(-1)]
+            },
+            {
+                id: createId(),
+                name: '10 pages read',
+                category: 'Learning',
+                note: 'Thoda padhna bhi compound hota hai.',
+                color: '#9d6cff',
+                completions: [dateOffset(-4), dateOffset(-3), dateOffset(-1), todayKey()]
+            }
+        ];
 
-        // Global State
-        let allItems = [];
-        let currentFilter = 'All';
-        let currentSearch = '';
-
-        // DOM Elements
-        const menuIcon = document.getElementById('menu-icon');
-        const sideMenu = document.getElementById('side-menu');
-        const appGrid = document.getElementById('app-grid');
-        const playModal = document.getElementById('play-modal');
-        const closeModalBtn = document.getElementById('close-modal-btn');
-        const playIframe = document.getElementById('play-iframe');
-        const filterButtons = document.querySelector('.filter-buttons');
-        const searchBar = document.getElementById('search-bar');
-        
-        // Page view elements
-        const pageViews = document.querySelectorAll('.page-view');
-        const navLinks = document.querySelectorAll('.nav-link');
-        
-        // Profile form elements
-        const profileForm = document.getElementById('profile-form');
-        const profileNameInput = document.getElementById('profile-name');
-        const profileEmailInput = document.getElementById('profile-email');
-        
-        // Upload form elements
-        const uploadForm = document.getElementById('upload-form');
-
-        // Notification elements
-        const notificationToast = document.getElementById('notification-toast');
-        const notificationTitle = document.getElementById('notification-title');
-        const notificationMessage = document.getElementById('notification-message');
-
-        // --- CORE LOGIC ---
-        document.addEventListener('DOMContentLoaded', () => {
-            loadUserProfile();
-            attachEventListeners();
-            fetchItems();
-            listenForNotifications();
-        });
-
-        function attachEventListeners() {
-            // Menu
-            menuIcon.addEventListener('click', toggleMenu);
-            document.body.addEventListener('click', (e) => {
-                if (sideMenu.classList.contains('open') && !sideMenu.contains(e.target) && e.target !== menuIcon) {
-                    toggleMenu();
-                }
-            });
-
-            // Navigation
-            navLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    switchView(e.target.dataset.view);
-                    toggleMenu();
-                });
-            });
-
-            // Filtering and Search
-            filterButtons.addEventListener('click', handleFilterClick);
-            searchBar.addEventListener('input', handleSearch);
-
-            // Modal
-            closeModalBtn.addEventListener('click', closeModal);
-            appGrid.addEventListener('click', handleGridClick);
-            
-            // Forms
-            profileForm.addEventListener('submit', saveUserProfile);
-            uploadForm.addEventListener('submit', handleUpload);
+        function createId() {
+            if (globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function') {
+                return globalThis.crypto.randomUUID();
+            }
+            return `habit-${Date.now()}-${Math.random().toString(16).slice(2)}`;
         }
 
-        // --- VIEW MANAGEMENT ---
-        function switchView(viewId) {
-            pageViews.forEach(view => view.classList.add('hidden'));
-            document.getElementById(viewId).classList.remove('hidden');
+        function formatDateKey(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
         }
 
-        function toggleMenu() {
-            sideMenu.classList.toggle('open');
+        function todayKey() {
+            return formatDateKey(new Date());
         }
 
-        // --- DATA FETCHING & RENDERING ---
-        function fetchItems() {
-            const itemsRef = db.ref('items').orderByChild('createdAt');
-            itemsRef.on('value', (snapshot) => {
-                allItems = [];
-                if (snapshot.exists()) {
-                    snapshot.forEach(childSnapshot => {
-                        allItems.push({ id: childSnapshot.key, ...childSnapshot.val() });
-                    });
-                }
-                allItems.reverse(); // Show newest first
-                renderItems();
-            });
+        function dateOffset(days) {
+            const date = new Date();
+            date.setDate(date.getDate() + days);
+            return formatDateKey(date);
         }
 
-        function renderItems() {
-            appGrid.innerHTML = '';
-            
-            const filtered = allItems.filter(item => {
-                const matchesFilter = currentFilter === 'All' || item.type === currentFilter;
-                const matchesSearch = item.title.toLowerCase().includes(currentSearch.toLowerCase());
-                return matchesFilter && matchesSearch;
-            });
+        function loadHabits() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (!stored) {
+                saveHabits(demoHabits);
+                return demoHabits;
+            }
+            try {
+                return JSON.parse(stored);
+            } catch (error) {
+                console.warn('Could not parse habits, resetting data.', error);
+                saveHabits(demoHabits);
+                return demoHabits;
+            }
+        }
 
-            if (filtered.length === 0) {
-                appGrid.innerHTML = '<p>No items match your criteria.</p>';
-                return;
+        function saveHabits(habits) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
+        }
+
+        let habits = loadHabits();
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(showToast.timeout);
+            showToast.timeout = setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        function escapeHtml(value) {
+            return value.replace(/[&<>'"]/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[char]));
+        }
+
+        function isDoneToday(habit) {
+            return habit.completions.includes(todayKey());
+        }
+
+        function getStreak(habit) {
+            const completed = new Set(habit.completions);
+            let streak = 0;
+            let cursor = new Date();
+
+            while (completed.has(formatDateKey(cursor))) {
+                streak += 1;
+                cursor.setDate(cursor.getDate() - 1);
             }
 
-            filtered.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'app-card';
-                card.innerHTML = `
-                    <img src="${item.logoUrl}" alt="${item.title}" class="card-logo" loading="lazy">
-                    <div class="card-body">
-                        <h3 class="card-title">${item.title}</h3>
-                        <span class="card-type">${item.type}</span>
-                        <div class="card-footer">
-                            <div class="stars" data-item-id="${item.id}">
-                                ${generateStars(item.rating, item.ratingCount)}
-                            </div>
-                            <button class="btn btn-outline play-btn">Play</button>
-                        </div>
+            return streak;
+        }
+
+        function getWeekKeys() {
+            return Array.from({ length: 7 }, (_, index) => dateOffset(index - 6));
+        }
+
+        function renderStats() {
+            const today = todayKey();
+            const total = habits.length;
+            const completedToday = habits.filter(habit => habit.completions.includes(today)).length;
+            const percent = total ? Math.round((completedToday / total) * 100) : 0;
+            const weekKeys = getWeekKeys();
+            const weeklyWins = habits.reduce((sum, habit) => sum + habit.completions.filter(date => weekKeys.includes(date)).length, 0);
+            const highestStreak = habits.reduce((highest, habit) => Math.max(highest, getStreak(habit)), 0);
+
+            totalHabits.textContent = total;
+            doneToday.textContent = completedToday;
+            bestStreak.textContent = highestStreak;
+            weekWins.textContent = weeklyWins;
+            scorePercent.textContent = `${percent}%`;
+            scoreDetail.textContent = `${completedToday} of ${total} done`;
+            scoreRing.style.setProperty('--score', `${percent * 3.6}deg`);
+            todayLabel.textContent = new Intl.DateTimeFormat('hi-IN', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            }).format(new Date());
+        }
+
+        function habitMatchesFilter(habit) {
+            if (currentFilter === 'done') return isDoneToday(habit);
+            if (currentFilter === 'pending') return !isDoneToday(habit);
+            return true;
+        }
+
+        function renderHabits() {
+            renderStats();
+            const weekKeys = getWeekKeys();
+            const visibleHabits = habits.filter(habitMatchesFilter);
+
+            if (!visibleHabits.length) {
+                habitList.innerHTML = `
+                    <div class="empty-state">
+                        <strong>No habits here yet</strong>
+                        <p>Left side se ek habit add karo ya filter change karke dekho.</p>
                     </div>
                 `;
-                card.querySelector('.play-btn').dataset.html = item.htmlCode;
-                appGrid.appendChild(card);
-            });
-        }
-        
-        function generateStars(rating, ratingCount) {
-             const ratedItems = JSON.parse(localStorage.getItem('ratedItems')) || {};
-             // This is a simplified display and not part of the rating logic.
-             const avgRating = ratingCount > 0 ? Math.round(rating / ratingCount) : 0;
-             let starsHtml = '';
-             for (let i = 1; i <= 5; i++) {
-                 starsHtml += `<span class="star" data-value="${i}" style="color:${i <= avgRating ? 'var(--star-color)' : '#555'}">&#9733;</span>`;
-             }
-             return starsHtml;
-        }
-
-        function handleFilterClick(e) {
-            if (e.target.matches('.btn')) {
-                document.querySelectorAll('.filter-buttons .btn').forEach(btn => btn.classList.remove('active'));
-                e.target.classList.add('active');
-                currentFilter = e.target.dataset.filter;
-                renderItems();
-            }
-        }
-
-        function handleSearch(e) {
-            currentSearch = e.target.value;
-            renderItems();
-        }
-
-        // --- PLAY MODAL ---
-        function openModal(htmlCode) {
-            const fullScreenStyle = '<style>html, body { margin: 0; padding: 0; height: 100vh; width: 100vw; overflow: hidden; } * { box-sizing: border-box; }</style>';
-            playIframe.srcdoc = fullScreenStyle + htmlCode;
-            playModal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            playIframe.srcdoc = '';
-            playModal.classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-        
-        // --- PROFILE & UPLOAD ---
-        function loadUserProfile() {
-            const profile = JSON.parse(localStorage.getItem('userProfile'));
-            if (profile) {
-                profileNameInput.value = profile.name;
-                profileEmailInput.value = profile.email;
-            }
-        }
-        
-        function saveUserProfile(e) {
-            e.preventDefault();
-            const profile = {
-                name: profileNameInput.value,
-                email: profileEmailInput.value,
-            };
-            localStorage.setItem('userProfile', JSON.stringify(profile));
-            alert('Profile saved!');
-            listenForNotifications(); // Re-initialize listener with new email
-        }
-        
-        function handleUpload(e) {
-            e.preventDefault();
-            const profile = JSON.parse(localStorage.getItem('userProfile'));
-            if (!profile || !profile.name || !profile.email) {
-                alert('Please set your Name and Email in the User Profile section before submitting.');
-                switchView('profile-view');
                 return;
             }
-            
-            const submission = {
-                htmlCode: document.getElementById('upload-html').value,
-                title: document.getElementById('upload-title').value,
-                logoUrl: document.getElementById('upload-logo').value,
-                type: document.getElementById('upload-type').value,
-                submitterName: profile.name,
-                submitterEmail: profile.email,
+
+            habitList.innerHTML = visibleHabits.map(habit => {
+                const done = isDoneToday(habit);
+                const weekDots = weekKeys.map(date => {
+                    const label = new Date(`${date}T00:00:00`).toLocaleDateString('en-US', { weekday: 'narrow' });
+                    return `<span class="day-dot ${habit.completions.includes(date) ? 'complete' : ''}" title="${date}">${label}</span>`;
+                }).join('');
+
+                return `
+                    <article class="habit-card ${done ? 'done' : ''}" style="box-shadow: inset 5px 0 0 ${habit.color};">
+                        <button class="check-btn" type="button" data-action="toggle" data-id="${habit.id}" aria-label="Toggle ${escapeHtml(habit.name)}">${done ? '✓' : '+'}</button>
+                        <div>
+                            <p class="habit-title">${escapeHtml(habit.name)}</p>
+                            <p class="habit-meta">${escapeHtml(habit.category)} • ${escapeHtml(habit.note || 'No note added')}</p>
+                            <div class="mini-week" aria-label="Last 7 days">${weekDots}</div>
+                        </div>
+                        <div class="habit-actions">
+                            <span class="streak-pill">🔥 ${getStreak(habit)} day</span>
+                            <button class="icon-btn" type="button" data-action="delete" data-id="${habit.id}" aria-label="Delete ${escapeHtml(habit.name)}">🗑</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        habitForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const name = document.getElementById('habit-name').value.trim();
+            if (!name) return;
+
+            const habit = {
+                id: createId(),
+                name,
+                category: document.getElementById('habit-category').value,
+                note: document.getElementById('habit-note').value.trim(),
+                color: document.querySelector('input[name="habit-color"]:checked').value,
+                completions: []
             };
-            
-            db.ref('pendingSubmissions').push(submission)
-                .then(() => {
-                    alert('Your submission has been sent for review. Thank you!');
-                    uploadForm.reset();
-                    switchView('main-view');
-                })
-                .catch(error => {
-                    alert('An error occurred. Please try again.');
-                    console.error("Submission Error: ", error);
-                });
-        }
-        
-        // --- RATING & GRID CLICKS ---
-        function handleGridClick(e) {
-            if (e.target.matches('.play-btn')) {
-                openModal(e.target.dataset.html);
-            }
-            
-            if (e.target.matches('.star')) {
-                const starsContainer = e.target.parentElement;
-                const itemId = starsContainer.dataset.itemId;
-                const ratingValue = parseInt(e.target.dataset.value, 10);
-                
-                const ratedItems = JSON.parse(localStorage.getItem('ratedItems')) || {};
-                if (ratedItems[itemId]) {
-                    alert('You have already rated this item.');
-                    return;
-                }
-                
-                submitRating(itemId, ratingValue);
-            }
-        }
-        
-        function submitRating(itemId, ratingValue) {
-            const itemRef = db.ref(`items/${itemId}`);
-            itemRef.transaction(itemData => {
-                if (itemData) {
-                    itemData.rating = (itemData.rating || 0) + ratingValue;
-                    itemData.ratingCount = (itemData.ratingCount || 0) + 1;
-                }
-                return itemData;
-            }, (error, committed, snapshot) => {
-                if (error) {
-                    alert('Rating failed. Please try again.');
-                } else if (committed) {
-                    const ratedItems = JSON.parse(localStorage.getItem('ratedItems')) || {};
-                    ratedItems[itemId] = true;
-                    localStorage.setItem('ratedItems', JSON.stringify(ratedItems));
-                    alert('Thank you for your rating!');
-                    // The 'on value' listener will automatically re-render the card with the new average rating.
-                }
-            });
-        }
 
-        // --- NOTIFICATIONS ---
-        function sanitizeEmail(email) {
-            return email.replace(/[.#$[\]]/g, "_");
-        }
-        
-        function listenForNotifications() {
-            const profile = JSON.parse(localStorage.getItem('userProfile'));
-            if (!profile || !profile.email) return;
-            
-            const sanitizedEmail = sanitizeEmail(profile.email);
-            const notificationsRef = db.ref(`notifications/${sanitizedEmail}`);
-            
-            notificationsRef.on('child_added', (snapshot) => {
-                const notification = snapshot.val();
-                showNotification(notification.title, notification.message);
-                // Remove notification after it's been seen
-                snapshot.ref.remove();
-            });
-        }
-        
-        function showNotification(title, message) {
-            notificationTitle.textContent = title;
-            notificationMessage.textContent = message;
-            notificationToast.classList.add('show');
-            
-            setTimeout(() => {
-                notificationToast.classList.remove('show');
-            }, 6000);
-        }
+            habits.unshift(habit);
+            saveHabits(habits);
+            habitForm.reset();
+            document.querySelector('input[name="habit-color"][value="#35f6ff"]').checked = true;
+            renderHabits();
+            showToast('Habit add ho gaya. Ab streak start karo!');
+        });
 
+        habitList.addEventListener('click', event => {
+            const button = event.target.closest('button[data-action]');
+            if (!button) return;
+            const habit = habits.find(item => item.id === button.dataset.id);
+            if (!habit) return;
+
+            if (button.dataset.action === 'toggle') {
+                const today = todayKey();
+                if (habit.completions.includes(today)) {
+                    habit.completions = habit.completions.filter(date => date !== today);
+                    showToast('Aaj ka mark remove ho gaya.');
+                } else {
+                    habit.completions.push(today);
+                    showToast('Great! Aaj ka habit complete.');
+                }
+            }
+
+            if (button.dataset.action === 'delete') {
+                habits = habits.filter(item => item.id !== habit.id);
+                showToast('Habit delete ho gaya.');
+            }
+
+            saveHabits(habits);
+            renderHabits();
+        });
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(item => item.classList.remove('active'));
+                button.classList.add('active');
+                currentFilter = button.dataset.filter;
+                renderHabits();
+            });
+        });
+
+        document.getElementById('focus-add').addEventListener('click', () => {
+            document.getElementById('habit-name').focus();
+            document.getElementById('habit-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        document.getElementById('complete-all').addEventListener('click', () => {
+            const today = todayKey();
+            habits = habits.map(habit => ({
+                ...habit,
+                completions: habit.completions.includes(today) ? habit.completions : [...habit.completions, today]
+            }));
+            saveHabits(habits);
+            renderHabits();
+            showToast('Aaj ke sab habits complete mark ho gaye!');
+        });
+
+        document.getElementById('clear-done').addEventListener('click', () => {
+            const today = todayKey();
+            habits = habits.map(habit => ({
+                ...habit,
+                completions: habit.completions.filter(date => date !== today)
+            }));
+            saveHabits(habits);
+            renderHabits();
+            showToast('Aaj ke marks clear ho gaye.');
+        });
+
+        renderHabits();
     </script>
-
 </body>
 </html>
-adsterra ads code--- <script async="async" data-cfasync="false" src="//pl27526477.revenuecpmgate.com/c13b5d4e7ba2b6c994be987688d16afd/invoke.js"></script>
-<div id="container-c13b5d4e7ba2b6c994be987688d16afd"></div>
